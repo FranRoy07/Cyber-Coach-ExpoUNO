@@ -1,4 +1,15 @@
 document.addEventListener('DOMContentLoaded', () => {
+    const session = JSON.parse(localStorage.getItem('cybercoach-session') || 'null');
+    const chatbotStatus = document.querySelector('#chatbot-status');
+    const chatbotLogin = document.querySelector('#chatbot-login');
+
+    if (chatbotStatus && chatbotLogin && session?.email) {
+        document.querySelector('.chatbot-access')?.classList.add('is-authenticated');
+        chatbotStatus.textContent = `Hola, ${session.name}. Tu asistente ya está disponible.`;
+        chatbotLogin.remove();
+        loadChatbot();
+    }
+
     const authForm = document.querySelector('#auth-form');
     const registerFields = document.querySelector('.register-fields');
     const authTitle = document.querySelector('#auth-title');
@@ -64,3 +75,19 @@ document.addEventListener('DOMContentLoaded', () => {
         setTimeout(() => { window.location.href = 'index.html'; }, 700);
     });
 });
+
+function loadChatbot() {
+    if (window.voiceflow) return;
+    const script = document.createElement('script');
+    script.type = 'text/javascript';
+    script.src = 'https://cdn.voiceflow.com/widget-next/bundle.mjs';
+    script.onload = () => {
+        window.voiceflow.chat.load({
+            verify: { projectID: '67e9cc270aac2940f7888f41' },
+            url: 'https://general-runtime.voiceflow.com',
+            versionID: 'production',
+            voice: { url: 'https://runtime-api.voiceflow.com' }
+        });
+    };
+    document.head.appendChild(script);
+}
