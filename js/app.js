@@ -1,5 +1,18 @@
+const getSession = () => {
+    try {
+        return JSON.parse(localStorage.getItem('cybercoach-session') || 'null');
+    } catch {
+        return null;
+    }
+};
+
+const passwordPattern = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z\d\s]).{8,}$/;
+const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
 document.addEventListener('DOMContentLoaded', () => {
-    const session = JSON.parse(localStorage.getItem('cybercoach-session') || 'null');
+    const session = getSession();
+    setupAccountLink(session);
+    setupThemeToggle();
     const chatbotStatus = document.querySelector('#chatbot-status');
     const chatbotLogin = document.querySelector('#chatbot-login');
 
@@ -55,10 +68,12 @@ document.addEventListener('DOMContentLoaded', () => {
         const password = data.get('password');
         const users = JSON.parse(localStorage.getItem('cybercoach-users') || '[]');
 
+        if (!emailPattern.test(email)) return showMessage('Ingresá un email válido, por ejemplo: vos@ejemplo.com.', true);
+
         if (mode === 'register') {
             const name = data.get('name').trim();
             if (name.length < 2) return showMessage('Escribí tu nombre para continuar.', true);
-            if (password.length < 6) return showMessage('La contraseña debe tener al menos 6 caracteres.', true);
+            if (!passwordPattern.test(password)) return showMessage('Usá 8 caracteres, mayúscula, minúscula, número y símbolo.', true);
             if (users.some((user) => user.email === email)) return showMessage('Ya existe una cuenta con ese email.', true);
             users.push({ name, email, password });
             localStorage.setItem('cybercoach-users', JSON.stringify(users));
@@ -90,4 +105,40 @@ function loadChatbot() {
         });
     };
     document.head.appendChild(script);
+}
+
+function setupAccountLink(session) {
+    const accountLink = document.querySelector('.account-link');
+    if (!accountLink || !session?.email) return;
+
+    accountLink.textContent = 'Cerrar sesión';
+    accountLink.href = '#';
+    accountLink.addEventListener('click', (event) => {
+        event.preventDefault();
+        localStorage.removeItem('cybercoach-session');
+        window.location.reload();
+    });
+}
+
+function setupThemeToggle() {
+    const header = document.querySelector('.site-header');
+    if (!header || document.querySelector('[data-theme-toggle]')) return;
+
+    const toggle = document.createElement('button');
+    toggle.className = 'theme-toggle';
+    toggle.dataset.themeToggle = '';
+    toggle.type = 'button';
+    toggle.setAttribute('aria-label', 'Cambiar modo de color');
+    toggle.textContent = '◐';
+    header.appendChild(toggle);
+
+    const darkMode = localStorage.getItem('cybercoach-theme') === 'dark';
+    document.body.classList.toggle('dark-mode', darkMode);
+    toggle.setAttribute('aria-pressed', String(darkMode));
+
+    toggle.addEventListener('click', () => {
+        const enabled = document.body.classList.toggle('dark-mode');
+        localStorage.setItem('cybercoach-theme', enabled ? 'dark' : 'light');
+        toggle.setAttribute('aria-pressed', String(enabled));
+    });
 }
