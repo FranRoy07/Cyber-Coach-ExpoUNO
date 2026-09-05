@@ -48,12 +48,15 @@ body.dark-mode .training-strip span, body.dark-mode .training-strip strong { col
 .section-content li { border-bottom:1px solid #e8e9e2; padding:9px 0 9px 24px; position:relative; }
 .section-content li:before { color:var(--coral); content:'+'; font-family:'DM Mono'; font-weight:700; left:0; position:absolute; top:9px; }
 .section-content b { font-weight:800; }
-.index-section { background:#e8ebe1; border-top:5px solid var(--lime); padding:22px 18px 22px 20px; }
+.index-section { background:#e8ebe1; border-top:5px solid var(--coral); padding:22px 18px 22px 20px; }
 .index-title { color:var(--ink); }
 body.dark-mode .content-layout > div > .content-section { background:#292d29; border-color:#414940; border-left-color:var(--coral); box-shadow:0 10px 24px rgba(0,0,0,.15); }
 body.dark-mode .content-layout > div > .content-section:nth-child(even) { border-left-color:var(--lime); }
 body.dark-mode .section-content li { border-color:#414940; }
 body.dark-mode .index-section { background:#30382b; }
+body.dark-mode .index-section .text-body { color:#f5f4ee!important; }
+.index-section .text-body { color:var(--ink)!important; }
+.index-section .index-title.text-body { color:var(--ink)!important; }
 @media (max-width:760px) { .content-layout > div > .content-section { padding:24px 22px 28px; }.content-layout > div > .content-section + .content-section { padding-top:24px; }.index-section { padding:18px 14px; } body.sticky-index-page .index-section { position:sticky; top:76px; z-index:4; margin-bottom:28px; } body.sticky-index-page .index-list { max-height:126px; overflow-y:auto; } }
 @media (max-width:760px) { .main-nav { align-items:center; gap:10px; justify-content:flex-start; width:100%; }.main-nav a { font-size:12px; }.account-link { margin-left:auto; } }
 
@@ -95,3 +98,26 @@ body.dark-mode .auth-panel .form-control { background:#fff; color:var(--ink); }
 	.toast-container { left:0; padding:12px!important; right:0; width:100%; }
 	.cc-toast { max-width:none; min-width:0; width:100%; }
 }
+
+/* Text contrast: stronger neutrals on paper, softer light neutrals on dark surfaces. */
+:root { --muted:#4f554f; }
+.section-content p,
+.section-content ul,
+.section-note,
+.hero-text,
+.hero-proof span,
+.strip-stat span,
+.password-hint { color:var(--muted); }
+.page-hero p { color:#d4d8d1; }
+.feature-card-dark p { color:#c4c9c1; }
+.feature-card-image p { color:#e5e7e3; }
+.site-footer { color:#c5cac2; }
+body.dark-mode .section-note,
+body.dark-mode .index-list a,
+body.dark-mode .section-content p,
+body.dark-mode .section-content ul,
+body.dark-mode .hero-text,
+body.dark-mode .hero-proof span,
+body.dark-mode .strip-stat span,
+body.dark-mode .password-hint { color:#d0d5ce; }
+body.dark-mode .auth-intro > p:not(.eyebrow) { color:#d0d5ce; }
