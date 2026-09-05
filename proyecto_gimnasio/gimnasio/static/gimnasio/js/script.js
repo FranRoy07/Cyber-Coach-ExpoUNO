@@ -1,18 +1,6 @@
-const getSession = () => {
-    try {
-        return JSON.parse(localStorage.getItem('cybercoach-session') || 'null');
-    } catch {
-        return null;
-    }
-};
-
-const passwordPattern = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z\d\s]).{8,}$/;
-const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-
 document.addEventListener('DOMContentLoaded', () => {
-    const session = getSession();
-    setupAccountLink(session);
     setupThemeToggle();
+    setupToasts();
 
     const authForm = document.querySelector('#auth-form');
     const registerFields = document.querySelector('.register-fields');
@@ -20,32 +8,27 @@ document.addEventListener('DOMContentLoaded', () => {
     const authSubtitle = document.querySelector('#auth-subtitle');
     const authSubmit = document.querySelector('#auth-submit');
     const authMessage = document.querySelector('#auth-message');
+    const modeInput = document.querySelector('#auth-mode');
     const tabs = document.querySelectorAll('[data-auth-mode]');
     const togglePassword = document.querySelector('[data-toggle-password]');
 
     if (!authForm) return;
 
-    let mode = 'login';
+    let mode = modeInput ? modeInput.value : 'login';
 
-    const showMessage = (message, isError = false) => {
-        if (!authMessage) return;
-        authMessage.textContent = message;
-        authMessage.className = `form-message${isError ? ' is-error' : ' is-success'}`;
+    const syncMode = (nextMode) => {
+        mode = nextMode;
+        if (modeInput) modeInput.value = mode;
+        tabs.forEach((item) => item.classList.toggle('active', item.dataset.authMode === mode));
+        if (registerFields) registerFields.hidden = mode !== 'register';
+        if (authTitle) authTitle.textContent = mode === 'register' ? 'Creá tu cuenta' : 'Volvé a entrenar';
+        if (authSubtitle) authSubtitle.textContent = mode === 'register' ? 'Guardá tus rutinas y empezá tu progreso.' : 'Ingresá para continuar con tu entrenamiento.';
+        if (authSubmit) authSubmit.innerHTML = mode === 'register' ? 'Crear cuenta <span>↗</span>' : 'Iniciar sesión <span>↗</span>';
+        if (authMessage) authMessage.textContent = '';
     };
 
     tabs.forEach((tab) => {
-        tab.addEventListener('click', () => {
-            mode = tab.dataset.authMode;
-            tabs.forEach((item) => item.classList.toggle('active', item === tab));
-            if (registerFields) registerFields.hidden = mode !== 'register';
-            if (authTitle) authTitle.textContent = mode === 'register' ? 'Creá tu cuenta' : 'Volvé a entrenar';
-            if (authSubtitle) authSubtitle.textContent = mode === 'register' ? 'Guardá tus rutinas y empezá tu progreso.' : 'Ingresá para continuar con tu entrenamiento.';
-            if (authSubmit) authSubmit.textContent = mode === 'register' ? 'Crear cuenta' : 'Iniciar sesión';
-            if (authMessage) {
-                authMessage.textContent = '';
-                authMessage.className = 'form-message';
-            }
-        });
+        tab.addEventListener('click', () => syncMode(tab.dataset.authMode));
     });
 
     togglePassword?.addEventListener('click', () => {
@@ -57,45 +40,19 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     authForm.addEventListener('submit', (event) => {
-        event.preventDefault();
-        const data = new FormData(authForm);
-        const email = (data.get('email') || '').toString().trim().toLowerCase();
-        const password = (data.get('password') || '').toString();
-        const users = JSON.parse(localStorage.getItem('cybercoach-users') || '[]');
-
-        if (!emailPattern.test(email)) return showMessage('Ingresá un email válido, por ejemplo: vos@ejemplo.com.', true);
-
-        if (mode === 'register') {
-            const name = (data.get('name') || '').toString().trim();
-            if (name.length < 2) return showMessage('Escribí tu nombre para continuar.', true);
-            if (!passwordPattern.test(password)) return showMessage('Usá 8 caracteres, mayúscula, minúscula, número y símbolo.', true);
-            if (users.some((user) => user.email === email)) return showMessage('Ya existe una cuenta con ese email.', true);
-            users.push({ name, email, password });
-            localStorage.setItem('cybercoach-users', JSON.stringify(users));
-            localStorage.setItem('cybercoach-session', JSON.stringify({ name, email }));
-            showMessage('Cuenta creada. Ya podés empezar a entrenar.');
-            setTimeout(() => { window.location.href = '/'; }, 900);
-            return;
+        if (!authForm.checkValidity()) {
+            event.preventDefault();
+            event.stopPropagation();
         }
-
-        const user = users.find((item) => item.email === email && item.password === password);
-        if (!user) return showMessage('Email o contraseña incorrectos.', true);
-        localStorage.setItem('cybercoach-session', JSON.stringify({ name: user.name, email: user.email }));
-        showMessage(`Bienvenido, ${user.name}.`);
-        setTimeout(() => { window.location.href = '/'; }, 700);
+        authForm.classList.add('was-validated');
     });
 });
 
-function setupAccountLink(session) {
-    const accountLink = document.querySelector('.account-link');
-    if (!accountLink || !session?.email) return;
+function setupToasts() {
+    if (!window.bootstrap) return;
 
-    accountLink.textContent = 'Cerrar sesión';
-    accountLink.href = '#';
-    accountLink.addEventListener('click', (event) => {
-        event.preventDefault();
-        localStorage.removeItem('cybercoach-session');
-        window.location.reload();
+    document.querySelectorAll('.cc-toast').forEach((toastElement) => {
+        bootstrap.Toast.getOrCreateInstance(toastElement).show();
     });
 }
 

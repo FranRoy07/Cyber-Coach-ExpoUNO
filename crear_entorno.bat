@@ -10,7 +10,13 @@ if errorlevel 1 (
 
 if exist .venv (
     echo El entorno virtual ya existe.
-    echo No se vuelve a crear ni a reinstalar.
+    .venv\Scripts\python.exe -c "import django, PIL" >nul 2>nul
+    if errorlevel 1 (
+        echo Faltan dependencias. Instalando requirements.txt...
+        .venv\Scripts\python.exe -m pip install -r proyecto_gimnasio\requirements.txt
+    ) else (
+        echo Dependencias verificadas. No se reinstala nada.
+    )
 ) else (
     echo Creando entorno virtual por primera vez...
     python -m venv .venv

@@ -5,7 +5,7 @@
 {% block title %}CYBER-COACH | Entrená mejor{% endblock %}
 
 {% block content %}
-<section class="hero-shell">
+<section class="hero-shell container-fluid px-4 px-lg-5">
     <div class="hero-copy">
         <p class="eyebrow"><span class="live-dot"></span> Tu progreso, en movimiento</p>
         <h1>Entrená con <em>intención.</em><br>Viví con energía.</h1>
@@ -20,7 +20,7 @@
         </div>
     </div>
     <div class="hero-visual">
-        <img src="{% static 'gimnasio/img/gimnasio-foto.jpg' %}" alt="Persona entrenando en un gimnasio moderno">
+        <img class="img-fluid" src="{% static 'gimnasio/img/gimnasio-foto.jpg' %}" alt="Persona entrenando en un gimnasio moderno">
         <div class="stat-float">
             <span class="stat-icon">↗</span>
             <div>
@@ -32,7 +32,7 @@
     </div>
 </section>
 
-<section class="section-wrap" id="explorar">
+<section class="section-wrap container-fluid px-4 px-lg-5" id="explorar">
     <div class="section-heading">
         <div>
             <p class="eyebrow">Todo lo que necesitás</p>
@@ -40,8 +40,8 @@
         </div>
         <p class="section-note">Elegí un camino, seguí tu ritmo<br>y hacé que cada sesión cuente.</p>
     </div>
-    <div class="feature-grid">
-        <a class="feature-card feature-card-dark" href="{% url 'rutinas' %}">
+    <div class="feature-grid row g-3">
+        <a class="feature-card feature-card-dark col-lg" href="{% url 'rutinas' %}">
             <span class="card-number">01 / PLAN</span>
             <div>
                 <h3>Rutinas</h3>
@@ -49,7 +49,7 @@
             </div>
             <span class="card-arrow">↗</span>
         </a>
-        <a class="feature-card feature-card-image" href="{% url 'ejercicios' %}">
+        <a class="feature-card feature-card-image col-lg" href="{% url 'ejercicios' %}">
             <img src="{% static 'gimnasio/img/pesas.png' %}" alt="Mancuernas de gimnasio">
             <span class="card-overlay"></span>
             <div>
@@ -59,7 +59,7 @@
             </div>
             <span class="card-arrow">↗</span>
         </a>
-        <a class="feature-card feature-card-accent" href="{% url 'dietas' %}">
+        <a class="feature-card feature-card-accent col-lg" href="{% url 'dietas' %}">
             <span class="card-number">03 / NUTRICIÓN</span>
             <div>
                 <h3>Dietas</h3>
