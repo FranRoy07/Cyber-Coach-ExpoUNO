@@ -1,0 +1,150 @@
+{% extends 'gimnasio/base.html' %}
+
+{% block title %}Ejercicios | CyberCoach{% endblock %}
+{% block body_class %}sticky-index-page{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+    <div class="page-hero-inner">
+        <p class="eyebrow">02 / Movimiento</p>
+        <h1>Movete con <em>confianza.</em></h1>
+        <p>Una biblioteca rápida para elegir ejercicios, entender qué trabajan y mejorar tu técnica.</p>
+    </div>
+</section>
+
+<div class="content-layout">
+    <aside class="index-section">
+        <h2 class="index-title">Por zona</h2>
+        <ul class="index-list">
+            <li><a href="#pecho">01 &nbsp; Pecho</a></li>
+            <li><a href="#espalda">02 &nbsp; Espalda</a></li>
+            <li><a href="#hombros">03 &nbsp; Hombros</a></li>
+            <li><a href="#piernas">04 &nbsp; Piernas</a></li>
+            <li><a href="#gluteos">05 &nbsp; Glúteos</a></li>
+            <li><a href="#brazos">06 &nbsp; Brazos</a></li>
+            <li><a href="#pantorrillas">07 &nbsp; Pantorrillas</a></li>
+            <li><a href="#core">08 &nbsp; Core</a></li>
+            <li><a href="#movilidad">09 &nbsp; Movilidad</a></li>
+        </ul>
+    </aside>
+
+    <div>
+        <section id="pecho" class="content-section">
+            <span class="section-kicker">Empuje horizontal</span>
+            <h2 class="section-title">Pecho</h2>
+            <div class="section-content">
+                <p>Construí fuerza en el tren superior manteniendo escápulas estables y un recorrido controlado.</p>
+                <ul>
+                    <li>Press de banca con barra: 3–4 × 6–10.</li>
+                    <li>Press inclinado con mancuernas: 3 × 8–12.</li>
+                    <li>Aperturas en polea: 2–3 × 12–15.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="espalda" class="content-section">
+            <span class="section-kicker">Tracción</span>
+            <h2 class="section-title">Espalda</h2>
+            <div class="section-content">
+                <p>Priorizá el control de los omóplatos y llevá los codos hacia atrás sin balancear el cuerpo.</p>
+                <ul>
+                    <li>Dominadas o jalón al pecho: 3–4 × 6–12.</li>
+                    <li>Remo con barra: 3 × 8–10.</li>
+                    <li>Face pull: 3 × 12–15.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="hombros" class="content-section">
+            <span class="section-kicker">Empuje vertical</span>
+            <h2 class="section-title">Hombros</h2>
+            <div class="section-content">
+                <p>Trabajá el hombro completo con movimientos controlados y sin compensar con la espalda baja.</p>
+                <ul>
+                    <li>Press militar: 3–4 × 6–10.</li>
+                    <li>Elevaciones laterales: 3 × 12–15.</li>
+                    <li>Pájaros o reverse fly: 3 × 12–15.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="piernas" class="content-section">
+            <span class="section-kicker">Base y potencia</span>
+            <h2 class="section-title">Piernas y glúteos</h2>
+            <div class="section-content">
+                <p>El tren inferior necesita rango de movimiento, estabilidad y una progresión paciente.</p>
+                <ul>
+                    <li>Sentadilla: 3–4 × 6–10.</li>
+                    <li>Peso muerto rumano: 3 × 8–12.</li>
+                    <li>Hip thrust y zancadas: 3 × 10–12.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="gluteos" class="content-section">
+            <span class="section-kicker">Extensión de cadera</span>
+            <h2 class="section-title">Glúteos</h2>
+            <div class="section-content">
+                <p>Concentrate en empujar con el talón y mantener la pelvis estable durante todo el recorrido.</p>
+                <ul>
+                    <li>Hip thrust: 3–4 × 8–12.</li>
+                    <li>Patada de glúteo en polea: 3 × 12–15.</li>
+                    <li>Abducción de cadera: 3 × 15–20.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="brazos" class="content-section">
+            <span class="section-kicker">Aislamiento</span>
+            <h2 class="section-title">Bíceps y tríceps</h2>
+            <div class="section-content">
+                <p>Sumalos al final de tus sesiones de torso, sin sacrificar el control por usar más peso.</p>
+                <ul>
+                    <li>Curl con mancuernas: 3 × 10–12.</li>
+                    <li>Curl martillo: 3 × 10–12.</li>
+                    <li>Extensión de tríceps en polea: 3 × 12–15.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="pantorrillas" class="content-section">
+            <span class="section-kicker">Pierna inferior</span>
+            <h2 class="section-title">Pantorrillas</h2>
+            <div class="section-content">
+                <p>Usá un recorrido completo, pausá arriba y bajá lento para trabajar mejor el gemelo.</p>
+                <ul>
+                    <li>Elevación de talones de pie: 4 × 12–20.</li>
+                    <li>Elevación sentado: 3 × 15–20.</li>
+                    <li>Incluí una variante al final de los días de pierna.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="core" class="content-section">
+            <span class="section-kicker">Estabilidad</span>
+            <h2 class="section-title">Core</h2>
+            <div class="section-content">
+                <p>Un core fuerte transmite fuerza y protege tu postura en cada movimiento.</p>
+                <ul>
+                    <li>Plancha: 3 × 30–60 segundos.</li>
+                    <li>Dead bug: 3 × 10 por lado.</li>
+                    <li>Elevación de piernas: 3 × 10–15.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="movilidad" class="content-section">
+            <span class="section-kicker">Calidad de movimiento</span>
+            <h2 class="section-title">Movilidad</h2>
+            <div class="section-content">
+                <p>Prepará las articulaciones con movimientos suaves y progresivos, especialmente antes de levantar cargas.</p>
+                <ul>
+                    <li>Círculos de hombros y movilidad torácica.</li>
+                    <li>Estocada con rotación y movilidad de tobillo.</li>
+                    <li>Realizá 5–8 minutos sin dolor ni rebotes.</li>
+                </ul>
+            </div>
+        </section>
+    </div>
+</div>
+{% endblock %}

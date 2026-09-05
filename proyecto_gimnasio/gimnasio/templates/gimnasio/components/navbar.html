@@ -1,0 +1,15 @@
+{% load static %}
+<header class="site-header">
+    <a class="brand" href="{% url 'home' %}">
+        <span class="brand-mark">C</span>
+        <span class="brand-name">CYBER<span>COACH</span></span>
+    </a>
+    <nav class="main-nav" aria-label="Navegación principal">
+        <a href="{% url 'home' %}" class="{% if request.resolver_match.url_name == 'home' %}active{% endif %}">Inicio</a>
+        <a href="{% url 'rutinas' %}" class="{% if request.resolver_match.url_name == 'rutinas' %}active{% endif %}">Rutinas</a>
+        <a href="{% url 'ejercicios' %}" class="{% if request.resolver_match.url_name == 'ejercicios' %}active{% endif %}">Ejercicios</a>
+        <a href="{% url 'dietas' %}" class="{% if request.resolver_match.url_name == 'dietas' %}active{% endif %}">Nutrición</a>
+        <a class="account-link" href="{% url 'auth' %}">Ingresar</a>
+    </nav>
+    <a class="button button-small" href="{% url 'home' %}#explorar">Empezar ahora <span aria-hidden="true">↗</span></a>
+</header>
