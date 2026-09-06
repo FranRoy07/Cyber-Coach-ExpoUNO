@@ -121,3 +121,56 @@ body.dark-mode .hero-proof span,
 body.dark-mode .strip-stat span,
 body.dark-mode .password-hint { color:#d0d5ce; }
 body.dark-mode .auth-intro > p:not(.eyebrow) { color:#d0d5ce; }
+
+/* Sección Entrenador: reserva Calendly a pantalla completa + info. */
+.calendly-booking { margin:0 auto; max-width:1400px; padding:60px 5vw 24px; }
+.calendly-booking-inner { width:100%; }
+.calendly-booking-head { margin-bottom:24px; }
+.calendly-booking-head .eyebrow { display:block; margin-bottom:10px; }
+.calendly-booking-head h2 { font-size:clamp(32px,4vw,52px); letter-spacing:-.05em; line-height:1; margin:0 0 12px; }
+.calendly-booking-head p:last-child { color:var(--muted); font-size:16px; }
+.calendly-widget { background:#fff; border:1px solid var(--line); border-radius:10px; box-shadow:0 18px 40px rgba(17,20,19,.08); height:clamp(820px, 82vh, 960px); overflow:hidden; padding:0; width:100%; }
+.calendly-widget .calendly-inline-widget { height:100%; min-height:100%; min-width:320px; width:100%; }
+.calendly-widget iframe { border:0; height:100%; width:100%; }
+.calendly-login-cta { background:var(--ink); margin:0 auto; max-width:1400px; padding:70px 5vw 84px; }
+.calendly-login-cta-inner { max-width:760px; }
+.calendly-login-cta .eyebrow { color:var(--lime); display:block; margin-bottom:14px; }
+.calendly-login-cta h2 { color:#fff; font-size:clamp(42px,6vw,72px); letter-spacing:-.06em; line-height:.95; margin:0 0 18px; }
+.calendly-login-cta h2 em { color:var(--lime); font-family:var(--serif); font-weight:400; }
+.calendly-login-cta p:not(.eyebrow) { color:#c4c8bf; font-size:17px; margin:0 0 30px; max-width:560px; }
+.calendly-login-cta .button:hover { border-color:var(--coral); }
+.entrenador-info { margin:0 auto; max-width:1400px; padding:70px 5vw 100px; }
+.entrenador-info-inner { display:grid; gap:28px; grid-template-columns:1fr 1fr; }
+.entrenador-info-block { background:#fff; border:1px solid var(--line); border-left:6px solid var(--coral); border-radius:8px; padding:29px 32px 34px; }
+.entrenador-info-block:nth-child(even) { border-left-color:var(--lime); }
+.entrenador-info-block:nth-child(even) .section-kicker { background:#edf6d2; color:#698000; }
+.entrenador-info-block p { color:var(--muted); font-size:16px; }
+.entrenador-info-block ul { color:var(--muted); font-size:16px; list-style:none; padding:0; }
+.entrenador-info-block li { border-bottom:1px solid #e8e9e2; padding:9px 0 9px 24px; position:relative; }
+.entrenador-info-block li:before { color:var(--coral); content:'+'; font-family:'DM Mono'; font-weight:700; left:0; position:absolute; top:9px; }
+body.dark-mode .calendly-widget { background:#292d29; border-color:#414940; box-shadow:0 18px 40px rgba(0,0,0,.25); }
+body.dark-mode .calendly-booking-head p:last-child { color:var(--muted); }
+body.dark-mode .calendly-login-cta h2 em { color:var(--lime); }
+body.dark-mode .entrenador-info-block { background:#292d29; border-color:#414940; }
+body.dark-mode .entrenador-info-block p,
+body.dark-mode .entrenador-info-block ul { color:#bfc5bc; }
+body.dark-mode .entrenador-info-block li { border-color:#414940; }
+@media (max-width:991.98px) {
+    .calendly-booking { padding:48px 4vw 20px; }
+    .entrenador-info { padding:56px 4vw 80px; }
+}
+@media (max-width:760px) {
+    .calendly-booking { padding:42px 4vw 16px; }
+    .calendly-booking-head h2 { font-size:clamp(28px,8vw,38px); }
+    .calendly-widget { height:85vh; min-height:640px; }
+    .calendly-widget .calendly-inline-widget { min-width:0; }
+    .calendly-login-cta { padding:56px 5vw 64px; }
+    .entrenador-info { padding:56px 5vw 80px; }
+    .entrenador-info-inner { grid-template-columns:1fr; }
+    .entrenador-info-block { padding:24px 22px 28px; }
+}
+@media (max-width:420px) {
+    .calendly-booking { padding-left:3vw; padding-right:3vw; }
+    .entrenador-info { padding-left:3vw; padding-right:3vw; }
+    .calendly-widget { min-height:580px; }
+}
