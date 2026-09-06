@@ -12,7 +12,7 @@
 
         <div class="collapse navbar-collapse" id="navegacion-principal">
             <div class="nav-shell">
-                <nav class="main-nav navbar-nav ms-auto align-items-lg-center" aria-label="Navegación principal">
+                <nav class="main-nav navbar-nav ms-auto align-items-lg-center {% if not user.is_authenticated %}main-nav-guest{% endif %}" aria-label="Navegación principal">
                     <a href="{% url 'home' %}" class="nav-link {% if request.resolver_match.url_name == 'home' %}active{% endif %}">Inicio</a>
                     <a href="{% url 'rutinas' %}" class="nav-link {% if request.resolver_match.url_name == 'rutinas' %}active{% endif %}">Rutinas</a>
                     <a href="{% url 'ejercicios' %}" class="nav-link {% if request.resolver_match.url_name == 'ejercicios' %}active{% endif %}">Ejercicios</a>
@@ -24,14 +24,12 @@
 
                     {% if user.is_authenticated %}
                         <a href="{% url 'dashboard' %}" class="nav-link {% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}">Mi cuenta</a>
-                        <span class="user-badge nav-link">Hola, {{ user.first_name|default:'Usuario' }}</span>
                         <a class="account-link nav-link" href="{% url 'logout' %}">Cerrar sesión</a>
                     {% else %}
                         <a class="account-link nav-link" href="{% url 'auth' %}">Ingresar</a>
                     {% endif %}
                 </nav>
             </div>
-            <a class="button button-small ms-lg-4 mt-3 mt-lg-0" href="{% url 'home' %}#explorar">Empezar ahora <span aria-hidden="true">↗</span></a>
         </div>
     </div>
 </header>

@@ -85,6 +85,23 @@
     </div>
 </section>
 
+<section class="mockup-disclosure container-fluid px-4 px-lg-5" aria-labelledby="mockup-title">
+    <div class="mockup-disclosure-bar">
+        <div>
+            <p class="eyebrow mb-2">UI / UX system</p>
+            <h2 id="mockup-title">Explorá la experiencia CYBERCOACH</h2>
+        </div>
+        <button class="mockup-disclosure-button" type="button" data-bs-toggle="collapse" data-bs-target="#mockup-preview" aria-expanded="false" aria-controls="mockup-preview">
+            Ver mockup <span aria-hidden="true">↓</span>
+        </button>
+    </div>
+    <div class="collapse" id="mockup-preview">
+        <div class="mockup-iframe-wrap">
+            <iframe src="{% url 'mockup' %}" title="Mockup UI/UX de CYBERCOACH" loading="lazy"></iframe>
+        </div>
+    </div>
+</section>
+
 <section class="container py-5">
     <div class="row g-4 align-items-stretch">
         <div class="col-lg-5">
