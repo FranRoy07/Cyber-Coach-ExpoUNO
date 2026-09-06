@@ -1,0 +1,99 @@
+{% extends 'gimnasio/base.html' %}
+
+{% block title %}Entrenador | CyberCoach{% endblock %}
+{% block body_class %}entrenador-page{% endblock %}
+
+{% block content %}
+<section class="page-hero container-fluid px-4 px-lg-5">
+    <div class="page-hero-inner">
+        <p class="eyebrow">04 / Entrenador</p>
+        <h1>Reservá tu sesión<br>con <em>tu entrenador.</em></h1>
+        <p>Elegí el día y la hora que mejor te queden en el calendario. Al confirmar, Calendly te envía la invitación y los datos para coordinarla.</p>
+    </div>
+</section>
+
+{% if user.is_authenticated %}
+<section class="calendly-booking container-fluid px-4 px-lg-5" aria-label="Reservar turno con el entrenador">
+    <div class="calendly-booking-inner">
+        <div class="calendly-booking-head">
+            <p class="eyebrow">Turnos disponibles</p>
+            <h2>Elegí día y hora</h2>
+            <p>Tu nombre, apellido y email ya están cargados. Solo completá tu teléfono y confirmá.</p>
+        </div>
+        <div id="calendly-widget" class="calendly-widget" data-calendly-url="{{ calendly_url|escapejs }}"></div>
+    </div>
+</section>
+{% else %}
+<section class="calendly-login-cta container-fluid px-4 px-lg-5" aria-label="Ingresar para reservar">
+    <div class="calendly-login-cta-inner">
+        <p class="eyebrow">Reserva exclusiva para socios</p>
+        <h2>Ingresá a tu cuenta<br>para <em>reservar.</em></h2>
+        <p>Al ingresar, tus datos quedan cargados automáticamente y solo tenés que elegir el mejor horario con tu entrenador.</p>
+        <a class="button" href="{% url 'auth' %}">Ingresar o registrarme <span aria-hidden="true">↗</span></a>
+    </div>
+</section>
+{% endif %}
+
+<section class="entrenador-info container-fluid px-4 px-lg-5">
+    <div class="entrenador-info-inner">
+        <div class="entrenador-info-block">
+            <span class="section-kicker">Seguimiento personal</span>
+            <h2 class="section-title">Tu sesión con el entrenador</h2>
+            <p>Un preparador físico revisa tu objetivo, tu historial y tus rutinas para ajustar el plan a tu realidad. No hace falta empezar de cero.</p>
+            <ul>
+                <li>Revisión de tu rutina y técnica de ejercicios.</li>
+                <li>Ajustes de frecuencia, cargas y descansos.</li>
+                <li>Recomendaciones de nutrición generales.</li>
+            </ul>
+        </div>
+        <div class="entrenador-info-block">
+            <span class="section-kicker">Cómo funciona</span>
+            <h2 class="section-title">En tres pasos</h2>
+            <ul>
+                <li>Elegí el día y horario en el calendario de arriba.</li>
+                <li>Completá tu teléfono y confirmá la reserva.</li>
+                <li>Recibís la invitación y coordinás la sesión.</li>
+            </ul>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const widgetWrap = document.querySelector('#calendly-widget');
+    if (!widgetWrap) return;
+
+    const loadWidgetScript = () => new Promise((resolve) => {
+        if (window.Calendly) {
+            resolve();
+            return;
+        }
+        const script = document.createElement('script');
+        script.src = 'https://assets.calendly.com/assets/external/widget.js';
+        script.async = true;
+        script.onload = resolve;
+        document.head.appendChild(script);
+    });
+
+    (async () => {
+        await loadWidgetScript();
+        const embedWrap = document.createElement('div');
+        embedWrap.className = 'calendly-inline-widget';
+        embedWrap.dataset.url = widgetWrap.dataset.calendlyUrl;
+        widgetWrap.appendChild(embedWrap);
+
+        Calendly.initInlineWidget({
+            url: widgetWrap.dataset.calendlyUrl,
+            parentElement: embedWrap,
+            prefill: {
+                firstName: '{{ user.first_name|escapejs }}',
+                lastName: '{{ user.last_name|escapejs }}',
+                email: '{{ user.email|escapejs }}',
+            },
+        });
+    })();
+});
+</script>
+{% endblock %}

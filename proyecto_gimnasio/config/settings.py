@@ -73,3 +73,7 @@ AUTH_USER_MODEL = 'gimnasio.Usuario'
 
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'
+
+# Calendly: reserva de turnos con el entrenador personal.
+# URL de la página/evento pública del entrenador.
+CALENDLY_EVENT_URL = 'https://calendly.com/cybercoachayuda'
