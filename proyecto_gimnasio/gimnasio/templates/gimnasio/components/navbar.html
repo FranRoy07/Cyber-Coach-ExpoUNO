@@ -1,20 +1,10 @@
 {% load static %}
 <header class="site-header navbar navbar-expand-lg navbar-dark">
-    <div class="container-fluid px-0 px-lg-4">
-    <a class="brand navbar-brand" href="{% url 'home' %}">
-        <span class="brand-mark">C</span>
-        <span class="brand-name">CYBER<span>COACH</span></span>
-    </a>
-    <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navegacion-principal" aria-controls="navegacion-principal" aria-expanded="false" aria-label="Abrir navegación">
-        <span class="navbar-toggler-icon"></span>
-    </button>
-    <div class="collapse navbar-collapse" id="navegacion-principal">
-        <nav class="main-nav navbar-nav ms-auto align-items-lg-center" aria-label="Navegación principal">
-            <a href="{% url 'home' %}" class="nav-link {% if request.resolver_match.url_name == 'home' %}active{% endif %}">Inicio</a>
-            <a href="{% url 'rutinas' %}" class="nav-link {% if request.resolver_match.url_name == 'rutinas' %}active{% endif %}">Rutinas</a>
-            <a href="{% url 'ejercicios' %}" class="nav-link {% if request.resolver_match.url_name == 'ejercicios' %}active{% endif %}">Ejercicios</a>
-            <a href="{% url 'dietas' %}" class="nav-link {% if request.resolver_match.url_name == 'dietas' %}active{% endif %}">Nutrición</a>
-            <a href="{% url 'entrenador' %}" class="nav-link {% if request.resolver_match.url_name == 'entrenador' %}active{% endif %}">Entrenador</a>
+    <div class="container-fluid px-0 px-lg-4 header-inner">
+        <a class="brand navbar-brand" href="{% url 'home' %}">
+            <span class="brand-mark">C</span>
+            <span class="brand-name">CYBER<span>COACH</span></span>
+        </a>
 
         <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navegacion-principal" aria-controls="navegacion-principal" aria-expanded="false" aria-label="Abrir navegación">
             <span class="navbar-toggler-icon"></span>
@@ -27,6 +17,7 @@
                     <a href="{% url 'rutinas' %}" class="nav-link {% if request.resolver_match.url_name == 'rutinas' %}active{% endif %}">Rutinas</a>
                     <a href="{% url 'ejercicios' %}" class="nav-link {% if request.resolver_match.url_name == 'ejercicios' %}active{% endif %}">Ejercicios</a>
                     <a href="{% url 'dietas' %}" class="nav-link {% if request.resolver_match.url_name == 'dietas' %}active{% endif %}">Nutrición</a>
+                    <a href="{% url 'entrenador' %}" class="nav-link {% if request.resolver_match.url_name == 'entrenador' %}active{% endif %}">Entrenador</a>
                     <a href="{% url 'planes' %}" class="nav-link {% if request.resolver_match.url_name == 'planes' %}active{% endif %}">Planes</a>
                     <a href="{% url 'clases' %}" class="nav-link {% if request.resolver_match.url_name == 'clases' %}active{% endif %}">Clases</a>
                     <a href="{% url 'contacto' %}" class="nav-link {% if request.resolver_match.url_name == 'contacto' %}active{% endif %}">Contacto</a>
