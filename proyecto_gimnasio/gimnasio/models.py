@@ -3,6 +3,25 @@ from django.contrib.auth.models import AbstractUser
 from django.db import models
 
 
+class Plan(models.Model):
+    nombre = models.CharField(max_length=120, unique=True)
+    descripcion = models.TextField()
+    precio = models.DecimalField(max_digits=10, decimal_places=2, default=0)
+    duracion_meses = models.PositiveIntegerField(default=1)
+    beneficios = models.TextField(blank=True)
+    activo = models.BooleanField(default=True)
+    creada_en = models.DateTimeField(auto_now_add=True)
+    actualizada_en = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ['precio']
+        verbose_name = 'plan'
+        verbose_name_plural = 'planes'
+
+    def __str__(self):
+        return self.nombre
+
+
 class UsuarioManager(BaseUserManager):
     use_in_migrations = True
 
@@ -31,6 +50,8 @@ class UsuarioManager(BaseUserManager):
 class Usuario(AbstractUser):
     username = None
     email = models.EmailField('email', unique=True)
+    plan = models.ForeignKey('Plan', null=True, blank=True, on_delete=models.SET_NULL, related_name='usuarios')
+    vencimiento_plan = models.DateField(null=True, blank=True)
 
     objects = UsuarioManager()
 
@@ -44,6 +65,52 @@ class Usuario(AbstractUser):
 
     def __str__(self):
         return self.get_full_name() or self.email
+
+
+class Clase(models.Model):
+    ESTADO_CHOICES = [
+        ('programada', 'Programada'),
+        ('en_curso', 'En curso'),
+        ('finalizada', 'Finalizada'),
+        ('cancelada', 'Cancelada'),
+    ]
+
+    nombre = models.CharField(max_length=120)
+    descripcion = models.TextField()
+    fecha = models.DateField()
+    hora = models.TimeField()
+    duracion = models.PositiveIntegerField(default=45)
+    capacidad_maxima = models.PositiveIntegerField(default=12)
+    estado = models.CharField(max_length=20, choices=ESTADO_CHOICES, default='programada')
+    creada_en = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['fecha', 'hora']
+        verbose_name = 'clase'
+        verbose_name_plural = 'clases'
+
+    @property
+    def cupos_disponibles(self):
+        reservas_activas = self.reservas.count()
+        return max(self.capacidad_maxima - reservas_activas, 0)
+
+    def __str__(self):
+        return f'{self.nombre} - {self.fecha} {self.hora}'
+
+
+class Reserva(models.Model):
+    usuario = models.ForeignKey(Usuario, on_delete=models.CASCADE, related_name='reservas')
+    clase = models.ForeignKey(Clase, on_delete=models.CASCADE, related_name='reservas')
+    creada_en = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        unique_together = ('usuario', 'clase')
+        ordering = ['-creada_en']
+        verbose_name = 'reserva'
+        verbose_name_plural = 'reservas'
+
+    def __str__(self):
+        return f'{self.usuario.email} - {self.clase.nombre}'
 
 
 class Rutina(models.Model):

@@ -1,0 +1,86 @@
+{% extends 'gimnasio/base.html' %}
+
+{% block title %}Mi cuenta | CyberCoach{% endblock %}
+
+{% block content %}
+<section class="page-hero container-fluid px-4 px-lg-5">
+    <div class="page-hero-inner">
+        <p class="eyebrow">Mi cuenta</p>
+        <h1>Hola, {{ user.first_name|default:'Usuario' }} <span aria-hidden="true">👋</span></h1>
+        <p>Tu progreso, tus reservas y tu plan en un solo lugar.</p>
+    </div>
+</section>
+
+<div class="container py-5 dashboard-shell">
+    <div class="row g-4 mb-4 dashboard-overview">
+        <div class="col-md-4">
+            <div class="dashboard-stat dashboard-stat-primary h-100">
+                <div class="dashboard-stat-header">
+                    <span class="eyebrow">Plan actual</span>
+                    <span class="dashboard-pill">Activo</span>
+                </div>
+                <h2 class="h4 mb-2">{{ plan_actual|default:'Sin plan asignado' }}</h2>
+                <p class="mb-0">Vence: {{ vencimiento_plan|default:'Sin fecha' }}</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="dashboard-stat dashboard-stat-secondary h-100">
+                <div class="dashboard-stat-header">
+                    <span class="eyebrow">Próxima clase</span>
+                    <span class="dashboard-pill">Agenda</span>
+                </div>
+                <h2 class="h4 mb-2">{{ proxima_clase.nombre|default:'Sin reservas' }}</h2>
+                <p class="mb-0">{{ proxima_clase.fecha|default:'' }} · {{ proxima_clase.hora|default:'' }}</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="dashboard-stat dashboard-stat-accent h-100">
+                <div class="dashboard-stat-header">
+                    <span class="eyebrow">Reservas</span>
+                    <span class="dashboard-pill">Total</span>
+                </div>
+                <h2 class="h4 mb-2">{{ total_reservas }}</h2>
+                <p class="mb-0">activas</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="card border-0 shadow-sm rounded-0 dashboard-table-card">
+        <div class="card-body p-4">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-3">
+                <h2 class="h3 mb-0">Mis reservas</h2>
+                <span class="dashboard-table-badge">{{ total_reservas }} eventos</span>
+            </div>
+
+            {% if reservas %}
+                <div class="table-responsive">
+                    <table class="table align-middle dashboard-table mb-0">
+                        <thead>
+                            <tr>
+                                <th>Clase</th>
+                                <th>Fecha</th>
+                                <th>Hora</th>
+                                <th class="text-end">Acción</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for reserva in reservas %}
+                                <tr>
+                                    <td><strong>{{ reserva.clase.nombre }}</strong></td>
+                                    <td>{{ reserva.clase.fecha }}</td>
+                                    <td>{{ reserva.clase.hora }}</td>
+                                    <td class="text-end">
+                                        <a href="{% url 'cancelar_reserva' reserva.id %}" class="btn btn-outline-danger btn-sm">Cancelar</a>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <div class="alert dashboard-empty mb-0">Todavía no tenés reservas activas.</div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

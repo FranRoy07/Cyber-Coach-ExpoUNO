@@ -1,0 +1,47 @@
+{% extends 'gimnasio/base.html' %}
+
+{% block title %}Clases | CyberCoach{% endblock %}
+
+{% block content %}
+<section class="page-hero container-fluid px-4 px-lg-5">
+    <div class="page-hero-inner">
+        <p class="eyebrow">06 / Agenda</p>
+        <h1>Clases del <em>mes.</em></h1>
+        <p>Reservá tu espacio y mantené tu rutina activa.</p>
+    </div>
+</section>
+
+<div class="container py-5">
+    <div class="row g-4">
+        {% for clase in clases %}
+            <div class="col-md-6 col-xl-4">
+                <div class="card h-100 shadow-sm border-0 rounded-0">
+                    <div class="card-body p-4">
+                        <p class="eyebrow text-uppercase">{{ clase.fecha }} · {{ clase.hora }}</p>
+                        <h2 class="h3">{{ clase.nombre }}</h2>
+                        <p class="text-muted">{{ clase.descripcion }}</p>
+                        <p class="mb-1"><strong>Duración:</strong> {{ clase.duracion }} min</p>
+                        <p class="mb-1"><strong>Cupos disponibles:</strong> {{ clase.cupos_disponibles }}</p>
+                        <p class="mb-1"><strong>Capacidad:</strong> {{ clase.capacidad_maxima }}</p>
+                    </div>
+                    <div class="card-footer bg-white border-0 p-4 pt-0">
+                        {% if user.is_authenticated %}
+                            {% if clase.cupos_disponibles > 0 %}
+                                <a href="{% url 'reservar_clase' clase.id %}" class="button w-100">Reservar clase <span>↗</span></a>
+                            {% else %}
+                                <button class="btn btn-secondary w-100" disabled>Sin cupos disponibles</button>
+                            {% endif %}
+                        {% else %}
+                            <a href="{% url 'auth' %}" class="button w-100">Iniciá sesión para reservar <span>↗</span></a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        {% empty %}
+            <div class="col-12">
+                <div class="alert alert-info">No hay clases programadas por el momento.</div>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

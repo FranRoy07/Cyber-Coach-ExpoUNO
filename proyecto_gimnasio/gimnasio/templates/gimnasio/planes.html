@@ -1,0 +1,44 @@
+{% extends 'gimnasio/base.html' %}
+
+{% block title %}Planes | CyberCoach{% endblock %}
+
+{% block content %}
+<section class="page-hero container-fluid px-4 px-lg-5">
+    <div class="page-hero-inner">
+        <p class="eyebrow">04 / Membresías</p>
+        <h1>Elegí tu <em>plan.</em></h1>
+        <p>Una estructura clara para acompañar tu progreso según objetivos, frecuencia y nivel de compromiso.</p>
+    </div>
+</section>
+
+<div class="container py-5">
+    <div class="row g-4">
+        {% for plan in planes %}
+            <div class="col-md-6 col-xl-4">
+                <div class="card plan-card h-100 shadow-sm border-0 rounded-0">
+                    <div class="card-body p-4">
+                        <p class="eyebrow text-uppercase">{{ plan.duracion_meses }} meses</p>
+                        <h2 class="h3 mb-3 text-body">{{ plan.nombre }}</h2>
+                        <div class="display-6 fw-bold mb-3 text-body">${{ plan.precio }}</div>
+                        <p class="text-body">{{ plan.descripcion }}</p>
+                        <ul class="list-unstyled mt-3 text-body">
+                            {% for beneficio in plan.beneficios.splitlines %}
+                                {% if beneficio %}
+                                    <li class="mb-2">✓ {{ beneficio }}</li>
+                                {% endif %}
+                            {% endfor %}
+                        </ul>
+                    </div>
+                    <div class="card-footer plan-card-footer border-0 p-4 pt-0">
+                        <a href="{% url 'auth' %}" class="button w-100">Seleccionar plan <span>↗</span></a>
+                    </div>
+                </div>
+            </div>
+        {% empty %}
+            <div class="col-12">
+                <div class="alert alert-info">Todavía no hay planes disponibles.</div>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

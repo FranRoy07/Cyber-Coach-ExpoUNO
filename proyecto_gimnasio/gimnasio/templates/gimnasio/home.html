@@ -41,11 +41,11 @@
         <p class="section-note">Elegí un camino, seguí tu ritmo<br>y hacé que cada sesión cuente.</p>
     </div>
     <div class="feature-grid row g-3">
-        <a class="feature-card feature-card-dark col-lg" href="{% url 'rutinas' %}">
+        <a class="feature-card feature-card-dark home-plan-card col-lg" href="{% url 'rutinas' %}">
             <span class="card-number">01 / PLAN</span>
             <div>
-                <h3>Rutinas</h3>
-                <p>Planes simples y progresivos para cada objetivo.</p>
+                <h3 class="text-body">Rutinas</h3>
+                <p class="text-body">Planes simples y progresivos para cada objetivo.</p>
             </div>
             <span class="card-arrow">↗</span>
         </a>
@@ -54,16 +54,16 @@
             <span class="card-overlay"></span>
             <div>
                 <span class="card-number">02 / MOVIMIENTO</span>
-                <h3>Ejercicios</h3>
-                <p>Conocé la técnica y entrená con confianza.</p>
+                <h3 class="text-body">Ejercicios</h3>
+                <p class="text-body">Conocé la técnica y entrená con confianza.</p>
             </div>
             <span class="card-arrow">↗</span>
         </a>
         <a class="feature-card feature-card-accent col-lg" href="{% url 'dietas' %}">
             <span class="card-number">03 / NUTRICIÓN</span>
             <div>
-                <h3>Dietas</h3>
-                <p>Ideas de alimentación que acompañan tu proceso.</p>
+                <h3 class="text-body">Dietas</h3>
+                <p class="text-body">Ideas de alimentación que acompañan tu proceso.</p>
             </div>
             <span class="card-arrow">↗</span>
         </a>
@@ -75,13 +75,46 @@
         </div>
         <div class="strip-stat">
             <b>03</b>
-            <span>sesiones sugeridas<br>para comenzar</span>
+            <span class="text-body">sesiones sugeridas<br>para comenzar</span>
         </div>
         <div class="strip-stat">
             <b>48h</b>
-            <span>recuperación entre<br>grupos musculares</span>
+            <span class="text-body">recuperación entre<br>grupos musculares</span>
         </div>
         <a class="strip-action" href="{% url 'rutinas' %}">Ver mi plan <span>↗</span></a>
+    </div>
+</section>
+
+<section class="container py-5">
+    <div class="row g-4 align-items-stretch">
+        <div class="col-lg-5">
+            <div class="card h-100 border-0 shadow-sm rounded-0">
+                <div class="card-body p-4">
+                    <p class="eyebrow">Clima</p>
+                    <h3 class="h4 mb-3">Condiciones actuales</h3>
+                    {% if weather.error %}
+                        <p class="text-muted mb-0">{{ weather.error }}</p>
+                    {% else %}
+                        <div class="d-flex align-items-center justify-content-between mb-3">
+                            <div>
+                                <div class="display-6 fw-bold">{{ weather.temperature|floatformat:1 }}°C</div>
+                                <small class="text-muted">{{ weather.location }}</small>
+                            </div>
+                            <span class="fs-1" aria-label="Estado del clima">{% if weather.weather_code == 0 %}☀️{% elif weather.weather_code == 1 or weather.weather_code == 2 or weather.weather_code == 3 %}⛅{% elif weather.weather_code == 45 or weather.weather_code == 48 %}🌫️{% elif weather.weather_code == 51 or weather.weather_code == 53 or weather.weather_code == 55 or weather.weather_code == 61 or weather.weather_code == 63 or weather.weather_code == 65 or weather.weather_code == 80 %}🌧️{% elif weather.weather_code == 71 or weather.weather_code == 73 or weather.weather_code == 75 or weather.weather_code == 77 or weather.weather_code == 85 or weather.weather_code == 86 %}❄️{% else %}🌤️{% endif %}</span>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-7">
+            <div class="card h-100 border-0 shadow-sm rounded-0">
+                <div class="card-body p-4">
+                    <p class="eyebrow">Tu próxima sesión</p>
+                    <h3 class="h4 mb-3">Plan de entrenamiento inteligente</h3>
+                    <p class="text-muted mb-0">Combina fuerza, movilidad y recuperación para mantener la constancia sin saturarte. Los mejores resultados llegan cuando el plan es claro y sostenible.</p>
+                </div>
+            </div>
+        </div>
     </div>
 </section>
 
