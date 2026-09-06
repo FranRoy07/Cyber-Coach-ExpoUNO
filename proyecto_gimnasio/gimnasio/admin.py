@@ -1,27 +1,60 @@
 from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin
 
-from .models import Dieta, ImagenEjercicio, ImagenNutricion, Rutina, Usuario
+from .models import (
+    Clase,
+    Dieta,
+    ImagenEjercicio,
+    ImagenNutricion,
+    Plan,
+    Reserva,
+    Rutina,
+    Usuario,
+)
 
 
 @admin.register(Usuario)
 class UsuarioAdmin(UserAdmin):
     ordering = ('email',)
-    list_display = ('email', 'first_name', 'last_name', 'is_staff', 'is_active', 'date_joined')
-    list_filter = ('is_staff', 'is_superuser', 'is_active', 'date_joined')
+    list_display = ('email', 'first_name', 'last_name', 'plan', 'vencimiento_plan', 'is_staff', 'is_active', 'date_joined')
+    list_filter = ('is_staff', 'is_superuser', 'is_active', 'date_joined', 'plan')
     search_fields = ('email', 'first_name', 'last_name')
     fieldsets = (
         (None, {'fields': ('email', 'password')}),
-        ('Información personal', {'fields': ('first_name', 'last_name')}),
+        ('Información personal', {'fields': ('first_name', 'last_name', 'plan', 'vencimiento_plan')}),
         ('Permisos', {'fields': ('is_active', 'is_staff', 'is_superuser', 'groups', 'user_permissions')}),
         ('Fechas importantes', {'fields': ('last_login', 'date_joined')}),
     )
     add_fieldsets = (
         (None, {
             'classes': ('wide',),
-            'fields': ('email', 'password1', 'password2', 'first_name', 'last_name', 'is_staff', 'is_superuser'),
+            'fields': ('email', 'password1', 'password2', 'first_name', 'last_name', 'plan', 'vencimiento_plan', 'is_staff', 'is_superuser'),
         }),
     )
+
+
+@admin.register(Plan)
+class PlanAdmin(admin.ModelAdmin):
+    list_display = ('nombre', 'precio', 'duracion_meses', 'activo')
+    list_filter = ('activo',)
+    search_fields = ('nombre', 'descripcion', 'beneficios')
+    ordering = ('precio',)
+
+
+@admin.register(Clase)
+class ClaseAdmin(admin.ModelAdmin):
+    list_display = ('nombre', 'fecha', 'hora', 'duracion', 'capacidad_maxima', 'estado')
+    list_filter = ('estado', 'fecha')
+    search_fields = ('nombre', 'descripcion')
+    ordering = ('fecha', 'hora')
+
+
+@admin.register(Reserva)
+class ReservaAdmin(admin.ModelAdmin):
+    list_display = ('usuario', 'clase', 'creada_en')
+    list_filter = ('creada_en',)
+    search_fields = ('usuario__email', 'clase__nombre')
+    ordering = ('-creada_en',)
 
 
 @admin.register(Rutina)

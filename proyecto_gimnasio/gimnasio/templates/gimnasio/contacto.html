@@ -1,0 +1,47 @@
+{% extends 'gimnasio/base.html' %}
+
+{% block title %}Contacto | CyberCoach{% endblock %}
+
+{% block content %}
+<section class="page-hero container-fluid px-4 px-lg-5">
+    <div class="page-hero-inner">
+        <p class="eyebrow">07 / Visita</p>
+        <h1>Contactanos <em>hoy.</em></h1>
+        <p>Información del gimnasio, clima local y forma de comunicarte con el equipo.</p>
+    </div>
+</section>
+
+<div class="container py-5 contact-shell">
+    <div class="contact-intro mb-4">
+        <p class="eyebrow mb-2">Estamos para ayudarte</p>
+        <h2 class="h3 mb-0">Entrená con información clara y acompañamiento real.</h2>
+    </div>
+    <div class="row g-4">
+        <div class="col-lg-6">
+            <div class="card border-0 shadow-sm rounded-0 h-100 contact-card contact-card-main">
+                <div class="card-body p-4">
+                    <p class="eyebrow">CyberCoach</p>
+                    <h2 class="h3">El gimnasio de Buenos Aires</h2>
+                    <p class="text-body">Av. Corrientes 1234, CABA</p>
+                    <p class="text-body">Lunes a Sábado: 6:00 - 22:00</p>
+                    <p class="text-body">hola@cybercoach.com</p>
+                    <p class="text-body mb-0">+54 11 5555-1234</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="card border-0 shadow-sm rounded-0 h-100 contact-card contact-weather-card">
+                <div class="card-body p-4">
+                    <p class="eyebrow">Clima</p>
+                    {% if weather.error %}
+                        <p class="mb-0 text-body">{{ weather.error }}</p>
+                    {% else %}
+                        <div class="display-6 fw-bold">{{ weather.temperature|floatformat:1 }}°C</div>
+                        <p class="text-body mb-0">{{ weather.location }}</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
