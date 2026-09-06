@@ -1,5 +1,6 @@
 import re
 
+from django.conf import settings
 from django.contrib import messages
 from django.contrib.auth import authenticate, login, logout
 from django.shortcuts import redirect, render
@@ -24,6 +25,16 @@ def ejercicios(request):
 
 def dietas(request):
     return render(request, 'gimnasio/dietas.html')
+
+
+def entrenador(request):
+    return render(
+        request,
+        'gimnasio/entrenador.html',
+        {
+            'calendly_url': settings.CALENDLY_EVENT_URL,
+        },
+    )
 
 
 def auth_view(request):
