@@ -3,10 +3,18 @@ __pycache__/
 *.py[cod]
 *.sqlite3
 *.db
+
+# Entorno virtual
+env/
+venv/
 .venv/
 venv/
+
+#Archivos de entorno
 .env
 .env.*
+.env.example
+
 
 # Django
 *.log
@@ -19,3 +27,18 @@ Thumbs.db
 
 # VS Code
 .vscode/
+
+# BDD local
+db.sqlite3
+
+# Archivos compilados
+__pychache__/
+*.pyc
+*.pyo
+
+# Archivos estáticos recolectados
+/staticfiles/
+
+# Claves o certificados
+*.key
+*.pem
