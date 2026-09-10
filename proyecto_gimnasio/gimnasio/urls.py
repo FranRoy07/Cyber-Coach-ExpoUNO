@@ -1,4 +1,5 @@
 from django.urls import path
+from .views import health_check
 
 from . import views
 
@@ -16,4 +17,5 @@ urlpatterns = [
     path('cancelar-reserva/<int:reserva_id>/', views.cancelar_reserva, name='cancelar_reserva'),
     path('auth/', views.auth_view, name='auth'),
     path('logout/', views.logout_view, name='logout'),
+    path('health/', health_check, name='health_check'),
 ]
