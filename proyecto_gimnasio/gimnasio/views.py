@@ -17,9 +17,6 @@ PASSWORD_PATTERN = re.compile(r'^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z\d\s
 EMAIL_PATTERN = re.compile(r'^[^\s@]+@[^\s@]+\.[^\s@]{2,}$')
 
 from django.http import JsonResponse
-from django.urls import path
-from . import views
-from .views import health_check
 
 def health_check(request):
     return JsonResponse({"status": "ok"})
