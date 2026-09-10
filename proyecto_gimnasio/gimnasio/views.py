@@ -52,10 +52,6 @@ def home(request):
     return render(request, 'gimnasio/home.html', context)
 
 
-def mockup(request):
-    return render(request, 'gimnasio/mockup.html')
-
-
 def rutinas(request):
     return render(request, 'gimnasio/rutinas.html')
 

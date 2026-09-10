@@ -17,23 +17,23 @@
             <button class="{% if mode == 'login' %}active{% endif %}" data-auth-mode="login" role="tab" type="button">Iniciar sesión</button>
             <button class="{% if mode == 'register' %}active{% endif %}" data-auth-mode="register" role="tab" type="button">Registrarme</button>
         </div>
-        <h2 id="auth-title">{% if mode == 'register' %}Creá tu cuenta{% else %}Volvé a entrenar{% endif %}</h2>
+        <h2 id="auth-title" class="text-body">{% if mode == 'register' %}Creá tu cuenta{% else %}Volvé a entrenar{% endif %}</h2>
         <p id="auth-subtitle" class="auth-subtitle">{% if mode == 'register' %}Guardá tus rutinas y empezá tu progreso.{% else %}Ingresá para continuar con tu entrenamiento.{% endif %}</p>
         <form id="auth-form" class="needs-validation" method="post" novalidate>
             {% csrf_token %}
             <input type="hidden" name="mode" id="auth-mode" value="{{ mode }}">
             <div class="register-fields" {% if mode != 'register' %}hidden{% endif %}>
-                <label class="form-label" for="name">Nombre</label>
+                <label class="form-label text-body" for="name">Nombre</label>
                 <input class="form-control" id="name" name="name" type="text" autocomplete="name" placeholder="Tu nombre" value="{{ name_value }}">
             </div>
-            <label class="form-label" for="email">Email</label>
+            <label class="form-label text-body" for="email">Email</label>
             <input class="form-control" id="email" name="email" type="email" autocomplete="email" placeholder="vos@ejemplo.com" value="{{ email_value }}" required>
-            <label class="form-label" for="password">Contraseña</label>
+            <label class="form-label text-body" for="password">Contraseña</label>
             <div class="password-field">
                 <input class="form-control" id="password" name="password" type="password" minlength="8" pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z\d\s]).{8,}" autocomplete="current-password" placeholder="Mínimo 8 caracteres" required>
                 <button class="btn btn-link" type="button" data-toggle-password>Mostrar</button>
             </div>
-            <p class="password-hint">8 caracteres, una mayúscula, una minúscula, un número y un símbolo.</p>
+            <p class="password-hint text-body">8 caracteres, una mayúscula, una minúscula, un número y un símbolo.</p>
             <button class="button auth-submit w-100" id="auth-submit" type="submit">{% if mode == 'register' %}Crear cuenta{% else %}Iniciar sesión{% endif %} <span>↗</span></button>
             {% if auth_message %}
                 <div id="auth-message" class="alert alert-danger rounded-0 mt-3 mb-0" role="alert" aria-live="polite">{{ auth_message }}</div>
@@ -41,7 +41,7 @@
                 <div id="auth-message" class="form-message" aria-live="polite"></div>
             {% endif %}
         </form>
-        <p class="auth-disclaimer">Tus credenciales quedan guardadas en la base local de SQLite de Django.</p>
+        <p class="auth-disclaimer">Tus credenciales quedan guardadas en la base de datos.</p>
     </section>
 </main>
 {% endblock %}

@@ -125,9 +125,9 @@ body.dark-mode .index-section .text-body { color:#f5f4ee!important; }
 .contact-intro { border-left:5px solid var(--coral); padding-left:18px; }
 .contact-intro h2 { letter-spacing:-.04em; }
 .contact-card { background:#fff; border-top:5px solid var(--coral)!important; color:var(--ink); }
-.contact-weather-card { background:var(--ink); border-top-color:var(--lime)!important; color:#fff; }
+.contact-weather-card { background:#fff; border-top-color:var(--lime)!important; color:var(--ink); }
 .contact-weather-card .eyebrow { color:var(--lime); }
-.contact-weather-card .display-6 { color:#fff; }
+.contact-weather-card .display-6 { color:var(--ink); }
 body.dark-mode .dashboard-stat { background:linear-gradient(145deg,#2b302d,#20231f); border-color:#465149; box-shadow:0 12px 28px rgba(0,0,0,.2); }
 body.dark-mode .dashboard-pill,
 body.dark-mode .dashboard-table-badge { background:#3c4c2f; color:#f3f8ea; }
@@ -252,22 +252,8 @@ small,
 .cc-toast .toast-body { font-size:14px; }
 .auth-panel .btn-link { font-size:13px; }
 .site-header .button-small { font-size:14px; }
-.mockup-disclosure { margin:20px auto 0; max-width:1400px; }
-.mockup-disclosure-bar { align-items:center; background:#e3e8d2; border-left:5px solid var(--coral); display:flex; gap:24px; justify-content:space-between; padding:22px 26px; }
-.mockup-disclosure-bar h2 { font-size:clamp(22px,3vw,34px); letter-spacing:-.05em; margin:0; }
-.mockup-disclosure-button { align-items:center; background:var(--ink); border:1px solid var(--ink); color:#fff; display:inline-flex; font:700 13px 'Manrope',sans-serif; gap:14px; padding:13px 17px; white-space:nowrap; }
-.mockup-disclosure-button span { color:var(--lime); font-size:18px; transition:transform .2s ease; }
-.mockup-disclosure-button[aria-expanded="true"] span { transform:rotate(180deg); }
-.mockup-iframe-wrap { background:var(--ink); border:1px solid var(--line); border-top:0; height:720px; overflow:hidden; }
-.mockup-iframe-wrap iframe { border:0; height:100%; width:100%; }
-body.dark-mode .mockup-disclosure-bar { background:#30382b; }
-body.dark-mode .mockup-disclosure-bar h2 { color:#f5f4ee; }
 @media (max-width:760px) {
 	.main-nav a { font-size:13px; }
     .site-header .main-nav-guest { justify-content:flex-start; }
     .site-header .main-nav-guest .account-link { margin-left:auto; position:static; }
-    .mockup-disclosure { margin-top:12px; }
-    .mockup-disclosure-bar { align-items:flex-start; flex-direction:column; padding:20px; }
-    .mockup-disclosure-button { width:100%; justify-content:center; }
-    .mockup-iframe-wrap { height:680px; }
 }
